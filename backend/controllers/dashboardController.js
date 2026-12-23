@@ -14,7 +14,7 @@ exports.getDashboardData = async (req, res) => {
     if (month) {
       const [y, m] = month.split("-");
       const start = new Date(`${y}-${m}-01T00:00:00.000Z`);
-      const end = new Date(`${y}-${String(Number(m) + 1).padStart(2, "0")}-01T00:00:00.000Z`);
+      const end = new Date(Date.UTC(Number(y), Number(m), 1));
       dateFilter = { date: { $gte: start, $lt: end } };
     } else if (year) {
       const start = new Date(`${year}-01-01T00:00:00.000Z`);
